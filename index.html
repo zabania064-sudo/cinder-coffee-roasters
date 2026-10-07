@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinder Coffee Roasters — Specialty Coffee, Quezon City</title>
+<meta name="description" content="Cinder Coffee Roasters is a small-batch specialty coffee roastery and café on Maginhawa St., Quezon City. Single-origin beans, roasted in-house weekly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --espresso:#161009;
+    --espresso-2:#20160d;
+    --espresso-3:#2a1e12;
+    --cream:#f4ead8;
+    --cream-2:#eaddc4;
+    --copper:#c07f3e;
+    --copper-light:#e2a862;
+    --ink:#221610;
+    --muted-dark:#a5916f;
+    --muted-light:#7c6a52;
+    --line-dark:rgba(244,234,216,.14);
+    --line-light:rgba(34,22,16,.14);
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Inter',-apple-system,'Segoe UI',sans-serif;
+    --radius:3px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:auto}
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  body{
+    font-family:var(--sans);
+    background:var(--espresso);
+    color:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--copper);color:var(--espresso)}
+
+  .wrap{width:min(1180px,92%);margin:0 auto}
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--copper);font-weight:600;margin-bottom:1.1rem;
+  }
+  h1,h2{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em}
+  .section{padding:clamp(4.5rem,9vw,8rem) 0}
+  .section-title{font-size:clamp(2rem,4.6vw,3.2rem);margin-bottom:1rem}
+  .lede{font-size:clamp(1rem,1.6vw,1.15rem);max-width:38rem;color:var(--muted-dark)}
+  .on-cream .lede{color:var(--muted-light)}
+
+  /* ---------- buttons (rectangular, not pills) ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:.6rem;
+    font-family:var(--sans);font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    padding:1rem 1.7rem;border-radius:var(--radius);border:1px solid transparent;
+    transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease;
+    cursor:pointer;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-solid{background:var(--copper);color:var(--espresso)}
+  .btn-solid:hover{background:var(--copper-light)}
+  .btn-ghost{border-color:var(--line-dark);color:var(--cream)}
+  .btn-ghost:hover{border-color:var(--copper);color:var(--copper-light)}
+  .btn-dark{background:var(--ink);color:var(--cream)}
+  .btn-dark:hover{background:var(--espresso-3)}
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:100;
+    transition:background .35s ease,border-color .35s ease,backdrop-filter .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{background:rgba(22,16,9,.88);backdrop-filter:blur(12px);border-color:var(--line-dark)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:4.5rem}
+  .brand{display:flex;flex-direction:column;line-height:1.05}
+  .brand .word{font-family:var(--serif);font-size:1.45rem;font-weight:600;letter-spacing:.02em}
+  .brand .word em{font-style:normal;color:var(--copper)}
+  .brand .sub{font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted-dark)}
+  nav.links{display:flex;gap:2.2rem;align-items:center}
+  nav.links a.nav-link{font-size:.82rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);opacity:.82;position:relative;transition:opacity .2s,color .2s}
+  nav.links a.nav-link::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--copper);transition:width .28s ease}
+  nav.links a.nav-link:hover{opacity:1;color:var(--copper-light)}
+  nav.links a.nav-link:hover::after{width:100%}
+  nav.links .btn{padding:.7rem 1.25rem;font-size:.75rem}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:.5rem;z-index:110}
+  .burger span{display:block;width:26px;height:2px;background:var(--cream);margin:6px 0;transition:transform .3s,opacity .3s}
+  .burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-bg{position:absolute;inset:-12% 0;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .hero-shade{position:absolute;inset:0;z-index:1;
+    background:linear-gradient(to top,rgba(22,16,9,.96) 0%,rgba(22,16,9,.55) 42%,rgba(22,16,9,.28) 70%,rgba(22,16,9,.45) 100%)}
+  .hero-content{position:relative;z-index:2;padding-bottom:clamp(4rem,9vh,7rem)}
+  .hero h1{font-size:clamp(2.7rem,7.4vw,5.4rem);max-width:13ch;margin-bottom:1.4rem}
+  .hero h1 em{font-style:italic;color:var(--copper-light)}
+  .hero p.sub{font-size:clamp(1rem,1.8vw,1.2rem);max-width:34rem;color:var(--cream);opacity:.85;margin-bottom:2.2rem}
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+  .scroll-cue{position:absolute;right:4%;bottom:2rem;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.6rem;
+    font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted-dark)}
+  .scroll-cue::after{content:"";width:1px;height:52px;background:linear-gradient(var(--copper),transparent);animation:cue 2.2s ease-in-out infinite}
+  @keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top;opacity:.4}50%{transform:scaleY(1);opacity:1}}
+
+  /* ---------- marquee ---------- */
+  .marquee{border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);
+    background:#100b06;overflow:hidden;white-space:nowrap;padding:1rem 0}
+  .marquee-track{display:inline-flex;gap:0;animation:marq 30s linear infinite;will-change:transform}
+  .marquee span{font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;color:var(--copper);padding:0 1.6rem;font-weight:500}
+  .marquee span i{font-style:normal;color:var(--muted-dark);padding-right:1.6rem}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* ---------- craft (cream) ---------- */
+  .cream{background:var(--cream);color:var(--ink)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,5.5rem);align-items:center}
+  .split .frame{border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 60px -25px rgba(22,16,9,.35)}
+  .split .frame img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
+  .split .frame:hover img{transform:scale(1.04)}
+  .craft-list{margin-top:2.2rem;border-top:1px solid var(--line-light)}
+  .craft-list li{list-style:none;display:flex;gap:1.1rem;align-items:baseline;padding:1.05rem 0;border-bottom:1px solid var(--line-light)}
+  .craft-list .n{font-family:var(--serif);color:var(--copper);font-size:1rem;min-width:2rem}
+  .craft-list strong{display:block;font-size:.95rem;letter-spacing:.02em}
+  .craft-list small{color:var(--muted-light);font-size:.88rem}
+
+  /* ---------- menu (dark) ---------- */
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2rem,4vw,3.5rem);margin-top:3.2rem}
+  .menu-col h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin-bottom:.4rem}
+  .menu-col .col-note{font-size:.85rem;color:var(--muted-dark);margin-bottom:1.4rem}
+  .menu-item{padding:1.05rem 0;border-top:1px solid var(--line-dark);transition:background .25s ease,padding .25s ease}
+  .menu-item:last-child{border-bottom:1px solid var(--line-dark)}
+  .menu-item:hover{background:rgba(192,127,62,.06)}
+  .menu-item .row{display:flex;align-items:baseline;gap:.8rem}
+  .menu-item .name{font-weight:600;font-size:1rem;letter-spacing:.01em}
+  .menu-item .dots{flex:1;border-bottom:1px dotted rgba(244,234,216,.3);transform:translateY(-4px)}
+  .menu-item .price{font-family:var(--serif);color:var(--copper-light);font-size:1.05rem;white-space:nowrap}
+  .menu-item .desc{font-size:.86rem;color:var(--muted-dark);margin-top:.3rem;max-width:95%}
+  .menu-foot{margin-top:2.6rem;font-size:.85rem;color:var(--muted-dark);font-style:italic}
+
+  /* ---------- beans (cream) ---------- */
+  .beans-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2.5rem,6vw,5rem);align-items:start;margin-top:3rem}
+  .beans-visual{position:sticky;top:6.5rem;border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 60px -25px rgba(22,16,9,.35)}
+  .beans-visual img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .bean-card{background:#fbf5e8;border:1px solid var(--line-light);border-radius:var(--radius);padding:1.8rem;margin-bottom:1.4rem;
+    transition:transform .3s ease,box-shadow .3s ease}
+  .bean-card:hover{transform:translateY(-4px);box-shadow:0 24px 48px -20px rgba(22,16,9,.25)}
+  .bean-card .origin{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--copper);font-weight:600;margin-bottom:.5rem}
+  .bean-card h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin-bottom:.5rem}
+  .bean-card .notes{font-size:.92rem;color:var(--muted-light);margin-bottom:1rem}
+  .bean-card .notes b{color:var(--ink);font-weight:600}
+  .bean-meta{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;font-size:.82rem;color:var(--muted-light);border-top:1px solid var(--line-light);padding-top:1rem}
+  .bean-meta span b{color:var(--ink);font-weight:600}
+
+  /* ---------- visit (dark) ---------- */
+  .visit-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2.5rem,6vw,5rem);margin-top:2.6rem}
+  .visit-block h3{font-size:.75rem;letter-spacing:.26em;text-transform:uppercase;color:var(--copper);font-weight:600;margin-bottom:1rem}
+  .hours-row{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line-dark);font-size:.95rem}
+  .hours-row .day{color:var(--cream)}
+  .hours-row .time{color:var(--muted-dark)}
+  .hours-row.closed .day,.hours-row.closed .time{color:var(--muted-dark);font-style:italic}
+  .visit-block p.big{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.4;margin-bottom:.8rem}
+  .visit-block p.dim{color:var(--muted-dark);font-size:.95rem;margin-bottom:1.6rem;max-width:26rem}
+
+  /* ---------- footer ---------- */
+  footer{background:#0e0905;border-top:1px solid var(--line-dark);padding:3.5rem 0 2.2rem}
+  .foot-grid{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}
+  .foot-grid nav{display:flex;gap:1.8rem;flex-wrap:wrap}
+  .foot-grid nav a{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-dark);transition:color .2s}
+  .foot-grid nav a:hover{color:var(--copper-light)}
+  .fineprint{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line-dark);padding-top:1.6rem;
+    font-size:.78rem;color:var(--muted-dark)}
+
+  /* ---------- reveal ---------- */
+  [data-reveal]{opacity:0;transform:translateY(28px)}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    nav.links{position:fixed;inset:0;background:rgba(22,16,9,.97);backdrop-filter:blur(10px);
+      flex-direction:column;justify-content:center;gap:2.4rem;
+      opacity:0;pointer-events:none;transition:opacity .3s ease}
+    nav.links.open{opacity:1;pointer-events:auto}
+    nav.links a.nav-link{font-size:1.15rem}
+    .burger{display:block}
+    .split,.beans-layout,.visit-grid{grid-template-columns:1fr}
+    .beans-visual{position:static}
+    .beans-visual img{aspect-ratio:16/10}
+    .menu-grid{grid-template-columns:1fr;gap:2.6rem}
+    .scroll-cue{display:none}
+    .split .frame img{aspect-ratio:16/11}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .marquee-track{animation:none}
+    .scroll-cue::after{animation:none}
+    [data-reveal]{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" data-scroll>
+      <span class="word">Cinder<em>.</em></span>
+      <span class="sub">Coffee Roasters</span>
+    </a>
+    <nav class="links" id="nav-links" aria-label="Primary">
+      <a class="nav-link" href="#craft" data-scroll>Craft</a>
+      <a class="nav-link" href="#menu" data-scroll>Menu</a>
+      <a class="nav-link" href="#beans" data-scroll>Beans</a>
+      <a class="nav-link" href="#visit" data-scroll>Visit</a>
+      <a class="btn btn-solid" href="#visit" data-scroll>Find Us</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" id="hero-bg">
+      <img src="images/hero.webp" alt="A ceramic cup of espresso with golden crema, steam rising in warm light" fetchpriority="high">
+    </div>
+    <div class="hero-shade"></div>
+    <div class="wrap hero-content">
+      <p class="eyebrow" data-reveal>Small-batch roastery · Quezon City</p>
+      <h1 data-reveal>Roasted slow.<br><em>Poured with intent.</em></h1>
+      <p class="sub" data-reveal>Single-origin beans, roasted in-house every week and brewed to order. No shortcuts, no syrups hiding the coffee — just the bean, the roast, and the pour.</p>
+      <div class="hero-ctas" data-reveal>
+        <a class="btn btn-solid" href="#menu" data-scroll>See the Menu</a>
+        <a class="btn btn-ghost" href="#craft" data-scroll>Our Craft</a>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true">Scroll</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track">
+      <span>Ethiopia Yirgacheffe <i>— bergamot · jasmine</i></span>
+      <span>Colombia Huila <i>— caramel · red apple</i></span>
+      <span>Sagada, Mountain Province <i>— dark cocoa · molasses</i></span>
+      <span>Roasted in-house every Tuesday <i>—</i></span>
+    </div>
+  </div>
+
+  <!-- CRAFT -->
+  <section class="section cream on-cream" id="craft">
+    <div class="wrap split">
+      <div class="frame" data-reveal>
+        <img src="images/roastery.webp" alt="Roaster holding freshly roasted beans beside a vintage drum roaster" loading="lazy">
+      </div>
+      <div>
+        <p class="eyebrow" data-reveal>The craft</p>
+        <h2 class="section-title" data-reveal>From cherry to cup, under one roof.</h2>
+        <p class="lede" data-reveal>Every lot we roast passes through the same hands. We buy from farms we can name, roast in twelve-kilo batches, rest the beans, then brew them within days. If a coffee doesn't survive our cupping table, it never reaches yours.</p>
+        <ul class="craft-list" data-reveal>
+          <li>
+            <span class="n">01</span>
+            <div><strong>Roasted in-house, every Tuesday</strong><small>Nothing on the bar is more than ten days off roast.</small></div>
+          </li>
+          <li>
+            <span class="n">02</span>
+            <div><strong>Single-origin lots, full traceability</strong><small>Farm, altitude, and process printed on every bag.</small></div>
+          </li>
+          <li>
+            <span class="n">03</span>
+            <div><strong>Brewed to order, never batched</strong><small>Your pour-over starts when you order it. That's the whole point.</small></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="section" id="menu">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>The menu</p>
+      <h2 class="section-title" data-reveal>Short menu. Every cup deliberate.</h2>
+      <p class="lede" data-reveal>We'd rather do twelve drinks well than forty drinks acceptably. Beans rotate with the roast schedule — ask the bar what's new.</p>
+
+      <div class="menu-grid">
+        <div class="menu-col" data-reveal>
+          <h3>Espresso</h3>
+          <p class="col-note">Double shots on our house blend, unless you ask otherwise.</p>
+          <div class="menu-item">
+            <div class="row"><span class="name">Espresso</span><span class="dots"></span><span class="price">$4.50</span></div>
+            <p class="desc">Double ristretto. Syrupy, straight, no apologies.</p>
+          </div>
+          <div class="menu-item">
+            <div class="row"><span class="name">Cortado</span><span class="dots"></span><span class="price">$5.00</span></div>
+            <p class="desc">Equal parts espresso and steamed milk. The roast, up close.</p>
+          </div>
+          <div class="menu-item">
+            <div class="row"><span class="name">Flat White</span><span class="dots"></span><span class="price">$5.50</span></div>
+            <p class="desc">Velvet microfoam over a double shot. Our most-ordered drink.</p>
+          </div>
+          <div class="menu-item">
+            <div class="row"><span class="name">Spanish Latte</span><span class="dots"></span><span class="price">$6.00</span></div>
+            <p class="desc">Condensed milk, espresso, steamed milk. Sweet, but the coffee still talks.</p>
+          </div>
+        </div>
+
+        <div class="menu-col" data-reveal>
+          <h3>Pour-Over</h3>
+          <p class="col-note">Single origins, brewed by the cup. Pick your bean at the bar.</p>
+          <div class="menu-item">
+            <div class="row"><span class="name">V60 Single Origin</span><span class="dots"></span><span class="price">$7.50</span></div>
+            <p class="desc">Your choice of any bean on the shelf. Served black, obviously.</p>
+          </div>
+          <div class="menu-item">
+            <div class="row"><span class="name">Chemex for Two</span><span class="dots"></span><span class="price">$12.00</span></div>
+            <p class="desc">One brewer, two cups, zero rush. Built for long conversations.</p>
+          </div>
+          <div class="menu-item">
+            <div class="row"><span class="name">Aeropress</span><span class="dots"></span><span class="price">$6.50</span></div>
+            <p class="desc">Full-immersion, pressed clean. Heavier body than the V60.</p>
+          </div>
+        </div>
+
+        <div class="menu-col" data-reveal>
+          <h3>Signatures</h3>
+          <p class="col-note">House recipes. A few steps past classic, never gimmicks.</p>
+          <div class="menu-item">
+            <div class="row"><span class="name">Cinder Honey Oat Latte</span><span class="dots"></span><span class="price">$7.00</span></div>
+            <p class="desc">Wild honey, oat milk, double espresso. The drink we're known for.</p>
+          </div>
+          <div class="menu-item">
+            <div class="row"><span class="name">Calamansi Espresso Tonic</span><span class="dots"></span><span class="price">$6.50</span></div>
+            <p class="desc">Espresso over tonic with calamansi. Bitter, bright, ice-cold.</p>
+          </div>
+          <div class="menu-item">
+            <div class="row"><span class="name">Affogato</span><span class="dots"></span><span class="price">$7.50</span></div>
+            <p class="desc">Vanilla bean gelato drowned in a double ristretto.</p>
+          </div>
+          <div class="menu-item">
+            <div class="row"><span class="name">Slow-Steeped Cold Brew</span><span class="dots"></span><span class="price">$6.00</span></div>
+            <p class="desc">Eighteen hours, coarse ground, served black over one big cube.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="menu-foot" data-reveal>Oat milk +$0.75 · Extra shot +$1.50 · Beans change with the roast — the board at the bar is always current.</p>
+    </div>
+  </section>
+
+  <!-- BEANS -->
+  <section class="section cream on-cream" id="beans">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>On the shelf</p>
+      <h2 class="section-title" data-reveal>Three origins. Nothing else.</h2>
+      <p class="lede" data-reveal>We roast three lots at a time so each one gets our full attention. When a harvest runs out, the next one takes its place — that's the deal with real seasonality.</p>
+
+      <div class="beans-layout">
+        <div class="beans-visual" data-reveal>
+          <img src="images/pourover.webp" alt="Gooseneck kettle pouring water over a ceramic pour-over dripper" loading="lazy">
+        </div>
+        <div>
+          <article class="bean-card" data-reveal>
+            <p class="origin">Ethiopia · Yirgacheffe</p>
+            <h3>Washed Process</h3>
+            <p class="notes">Tastes like <b>bergamot, jasmine, and honey</b> — the classic washed Ethiopian profile, all florals up front.</p>
+            <div class="bean-meta">
+              <span>Roast · <b>Light</b></span>
+              <span>Altitude · <b>1,900–2,200 masl</b></span>
+              <span>250g · <b>$22</b></span>
+            </div>
+          </article>
+          <article class="bean-card" data-reveal>
+            <p class="origin">Colombia · Huila</p>
+            <h3>Washed Process</h3>
+            <p class="notes">Tastes like <b>caramel, red apple, and cocoa</b> — balanced and sweet, the easiest recommendation we make.</p>
+            <div class="bean-meta">
+              <span>Roast · <b>Medium</b></span>
+              <span>Altitude · <b>1,500–1,750 masl</b></span>
+              <span>250g · <b>$20</b></span>
+            </div>
+          </article>
+          <article class="bean-card" data-reveal>
+            <p class="origin">Philippines · Sagada, Mountain Province</p>
+            <h3>Natural Process</h3>
+            <p class="notes">Tastes like <b>dark cocoa, molasses, and dried fig</b> — grown a few hundred kilometers north of this café.</p>
+            <div class="bean-meta">
+              <span>Roast · <b>Medium-dark</b></span>
+              <span>Altitude · <b>1,400–1,600 masl</b></span>
+              <span>250g · <b>$18</b></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="section" id="visit">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Visit</p>
+      <h2 class="section-title" data-reveal>Come taste the roast.</h2>
+      <div class="visit-grid">
+        <div class="visit-block" data-reveal>
+          <h3>Hours</h3>
+          <div class="hours-row"><span class="day">Tuesday – Friday</span><span class="time">8:00 AM – 9:00 PM</span></div>
+          <div class="hours-row"><span class="day">Saturday – Sunday</span><span class="time">9:00 AM – 10:00 PM</span></div>
+          <div class="hours-row closed"><span class="day">Monday</span><span class="time">Closed — roast day</span></div>
+        </div>
+        <div class="visit-block" data-reveal>
+          <h3>Find us</h3>
+          <p class="big">123 Maginhawa St.<br>Quezon City, Metro Manila</p>
+          <p class="dim">Two blocks from the Maginhawa food strip — look for the copper sign and the smell of Tuesday's roast.</p>
+          <p class="dim" style="margin-bottom:0">hello@cindercoffee.ph<br>(02) 8555-0134</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="brand" href="#top" data-scroll>
+        <span class="word">Cinder<em>.</em></span>
+        <span class="sub">Coffee Roasters</span>
+      </a>
+      <nav aria-label="Footer">
+        <a href="#craft" data-scroll>Craft</a>
+        <a href="#menu" data-scroll>Menu</a>
+        <a href="#beans" data-scroll>Beans</a>
+        <a href="#visit" data-scroll>Visit</a>
+      </nav>
+    </div>
+    <div class="fineprint">
+      <span>© 2026 Cinder Coffee Roasters. All rights reserved.</span>
+      <span>Fictional concept site — built as a design demo.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- smooth scroll ---------- */
+  var lenis = null;
+  if (!reduceMotion && typeof Lenis !== 'undefined') {
+    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    if (typeof gsap !== 'undefined') {
+      lenis.on('scroll', function(){ if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.update(); });
+      gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
+    }
+  }
+
+  /* ---------- anchor links ---------- */
+  document.querySelectorAll('[data-scroll]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if (!id || id.charAt(0) !== '#') return;
+      var el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      closeMenu();
+      if (lenis) lenis.scrollTo(el, { offset: -70 });
+      else el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  /* ---------- header state ---------- */
+  var header = document.getElementById('site-header');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- mobile menu ---------- */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('nav-links');
+  function closeMenu(){
+    burger.classList.remove('open');
+    navLinks.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    if (lenis) lenis.start();
+  }
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (lenis) { open ? lenis.stop() : lenis.start(); }
+  });
+
+  /* ---------- marquee: duplicate for seamless loop ---------- */
+  var track = document.getElementById('marquee-track');
+  track.innerHTML += track.innerHTML;
+
+  /* ---------- scroll reveals + hero parallax ---------- */
+  if (!reduceMotion && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    document.querySelectorAll('[data-reveal]').forEach(function(el){
+      gsap.to(el, {
+        opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+      });
+    });
+
+    gsap.to('#hero-bg', {
+      yPercent: 14, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+    gsap.to('.hero-content', {
+      yPercent: -8, opacity: .25, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+  } else {
+    document.querySelectorAll('[data-reveal]').forEach(function(el){
+      el.style.opacity = 1; el.style.transform = 'none';
+    });
+  }
+})();
+</script>
+</body>
+</html>
